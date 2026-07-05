@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Clothes Fresh</title>
+  <link rel="icon" href="img/logos/Logo.png" type="image/png">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+  <main class="page-shell">
+    <section class="section-heading">
+      <p class="eyebrow">Atencion al cliente</p>
+      <h1>Contacto</h1>
+      <p>Escribinos por consultas, reclamos o seguimiento de pedidos. Los reclamos y devoluciones pueden incluir una imagen de referencia.</p>
+    </section>
+
+    <section class="contact-layout">
+      <aside class="contact-card">
+        <h2>Informacion directa</h2>
+        <ul class="contact-list">
+          <li><strong>Telefono:</strong> <a href="tel:+1234567890">+123 456 7890</a></li>
+          <li><strong>Email:</strong> <a href="mailto:info@clothesfresh.com">info@clothesfresh.com</a></li>
+          <li><strong>Direccion:</strong> Calle Principal 123, Ciudad, Pais</li>
+        </ul>
+        <iframe
+          class="map-frame"
+          title="Mapa de la sucursal principal"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.9790929149935!2d-101.60796725055499!3d21.073497230685092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842b961d3e709711%3A0x3474caf6d2e6d6e7!2sCalle%20Principal%20123%2C%20San%20Jose%20el%20Alto%2C%2037545%20Le%C3%B3n%20de%20los%20Aldama%2C%20Gto.%2C%20M%C3%A9xico!5e0!3m2!1ses-419!2sar!4v1715565269040!5m2!1ses-419!2sar"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </aside>
+
+      <form class="contact-card" id="contactForm" action="https://formspree.io/f/myyrawok" method="POST" enctype="multipart/form-data" novalidate>
+        <h2>Formulario de contacto</h2>
+        <label class="honeypot">
+          No completar
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        </label>
+        <div class="contact-grid">
+          <label>
+            Nombre completo
+            <input type="text" id="nombre" name="nombre" maxlength="60" autocomplete="name" required>
+            <span class="field-error" data-error-for="nombre"></span>
+          </label>
+          <label>
+            Numero de pedido
+            <input type="text" id="pedido" name="pedido" inputmode="numeric" placeholder="Opcional si aun no compraste">
+            <span class="field-error" data-error-for="pedido"></span>
+          </label>
+          <fieldset>
+            <legend>Sucursal</legend>
+            <div class="radio-group">
+              <label><input type="radio" id="central" name="sucursal" value="Central" required> Central</label>
+              <label><input type="radio" id="sucursal1" name="sucursal" value="Sucursal 1"> Sucursal 1</label>
+              <label><input type="radio" id="sucursal2" name="sucursal" value="Sucursal 2"> Sucursal 2</label>
+              <label><input type="radio" id="sucursal3" name="sucursal" value="Sucursal 3"> Sucursal 3</label>
+            </div>
+            <span class="field-error" data-error-for="central"></span>
+          </fieldset>
+          <label>
+            Motivo
+            <select id="servicio" name="servicio" required>
+              <option value="">Selecciona una opcion</option>
+              <option value="envio">Envio</option>
+              <option value="reclamo">Reclamo</option>
+              <option value="devolucion">Devolucion</option>
+              <option value="consulta">Consulta</option>
+            </select>
+            <span class="field-error" data-error-for="servicio"></span>
+          </label>
+          <label>
+            Email
+            <input type="email" id="correo" name="correo" autocomplete="email" required>
+            <span class="field-error" data-error-for="correo"></span>
+          </label>
+          <label>
+            Imagen
+            <input type="file" id="imagen" name="imagen" accept="image/*">
+            <span class="hint" id="imageHint"></span>
+            <span class="field-error" data-error-for="imagen"></span>
+          </label>
+          <label class="full-span">
+            Mensaje
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+            <span class="field-error" data-error-for="mensaje"></span>
+          </label>
+        </div>
+        <button class="button button-primary" type="submit">Enviar mensaje</button>
+        <div class="form-status" id="contactStatus" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <div id="cart-root"></div>
+  <div id="toast-region" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
